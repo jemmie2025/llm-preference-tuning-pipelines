@@ -43,3 +43,20 @@ ambiguous preferences, duplicates and data leakage.
 - KTO: https://arxiv.org/abs/2402.01306
 - UltraFeedback: https://arxiv.org/abs/2310.01377
 - QLoRA: https://arxiv.org/abs/2305.14314
+
+## Initial Dataset Inspection
+
+Inspected 20 records from each preference split.
+
+| Split | Records | Strict | Tied |
+|---|---:|---:|---:|
+| train_prefs | 20 | 16 | 4 |
+| test_prefs | 20 | 17 | 3 |
+
+Seven of the 40 inspected pairs had equal preference
+scores. Tied-score pairs will be excluded from DPO
+training.
+
+These results describe the inspected records only.
+
+Evidence: [source inspection](../results/source_inspection.json).

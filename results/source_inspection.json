@@ -1,0 +1,60 @@
+{
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323"
+  },
+  "dataset": {
+    "id": "HuggingFaceH4/ultrafeedback_binarized",
+    "revision": "3949bf5f8c17c394422ccfab0c31ea9c20bdeb85"
+  },
+  "inspection": {
+    "train_prefs": {
+      "sampled_rows": 20,
+      "columns": [
+        "chosen",
+        "messages",
+        "prompt",
+        "prompt_id",
+        "rejected",
+        "score_chosen",
+        "score_rejected"
+      ],
+      "preference_scores": {
+        "tied_preference": 4,
+        "strict_preference": 16
+      },
+      "chosen_roles": [
+        "user",
+        "assistant"
+      ],
+      "rejected_roles": [
+        "user",
+        "assistant"
+      ]
+    },
+    "test_prefs": {
+      "sampled_rows": 20,
+      "columns": [
+        "chosen",
+        "messages",
+        "prompt",
+        "prompt_id",
+        "rejected",
+        "score_chosen",
+        "score_rejected"
+      ],
+      "preference_scores": {
+        "tied_preference": 3,
+        "strict_preference": 17
+      },
+      "chosen_roles": [
+        "user",
+        "assistant"
+      ],
+      "rejected_roles": [
+        "user",
+        "assistant"
+      ]
+    }
+  }
+}
