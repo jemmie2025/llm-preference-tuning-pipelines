@@ -1,0 +1,21 @@
+{
+  "provider": "Groq",
+  "requested_model": "openai/gpt-oss-120b",
+  "returned_model": "openai/gpt-oss-120b",
+  "http_status": 200,
+  "expected_verdict": "A",
+  "actual_verdict": "A",
+  "usage": {
+    "queue_time": 0.00453216,
+    "prompt_tokens": 110,
+    "prompt_time": 0.004587794,
+    "completion_tokens": 79,
+    "completion_time": 0.171242635,
+    "total_tokens": 189,
+    "total_time": 0.175830429,
+    "completion_tokens_details": {
+      "reasoning_tokens": 69
+    }
+  },
+  "smoke_test": "PASS"
+}

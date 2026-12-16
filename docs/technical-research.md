@@ -81,3 +81,11 @@ Results establish model-loading feasibility,
 not training performance.
 
 Evidence: [GPU validation](../results/gpu_validation.json).
+
+## LLM Judge Feasibility
+
+Validated GPT-OSS 120B via the Groq API.
+The smoke test returned HTTP 200 and the expected
+pairwise preference verdict.
+
+Evidence: [Judge validation](../results/judge_validation.json).
