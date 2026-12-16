@@ -1,42 +1,32 @@
-# Project Requirements
+cat > docs/requirements.md <<'EOF'
+# Acceptance Criteria
 
-## Objective
+| ID | Requirement |
+|---|---|
+| R01 | Classical RLHF, PPO and reward-model training |
+| R02 | DPO, ORPO and KTO analysis |
+| R03 | Decision matrix, including SFT suitability |
+| R04 | Preference data collection |
+| R05 | Annotator disagreement |
+| R06 | Synthetic preferences and LLM-generated labels |
+| R07 | Training stability and evaluation |
+| R08 | Working DPO training pipeline |
+| R09 | 1–3B base model |
+| R10 | 100–500 preference pairs |
+| R11 | 20 held-out evaluation prompts |
+| R12 | Before-and-after LLM-judge win-rate |
+| R13 | 7B scaling cost estimate for 10,000 pairs |
+| R14 | Markdown technical report |
 
-Research preference-based tuning methods beyond supervised
-fine-tuning and implement a working DPO training pipeline
-with measured model evaluation and infrastructure cost
-estimation.
+## Scope
 
-## Acceptance Criteria
+DPO is the practical implementation. Other methods
+are research components. Full-scale 7B training
+and production deployment are excluded.
 
-| ID | Requirement | Status |
-|---|---|---|
-| R01 | Research classical RLHF, PPO and reward modelling | Pending |
-| R02 | Research DPO, ORPO and KTO | Pending |
-| R03 | Compare methods and identify when SFT is sufficient | Pending |
-| R04 | Address preference data collection | Pending |
-| R05 | Address annotator disagreement | Pending |
-| R06 | Address synthetic preferences and LLM-generated labels | Pending |
-| R07 | Analyse training stability and evaluation methods | Pending |
-| R08 | Execute a working DPO training run | Pending |
-| R09 | Use a 1-3B base model | Pending |
-| R10 | Train on 100-500 preference pairs | Pending |
-| R11 | Evaluate 20 held-out prompts | Pending |
-| R12 | Measure before-and-after win-rate using an LLM judge | Pending |
-| R13 | Estimate 7B training costs using 10,000 preference pairs | Pending |
-| R14 | Deliver a Markdown technical report | Pending |
-
-## Scope Boundaries
-
-- DPO is the selected practical implementation.
-- RLHF, ORPO, KTO and reward modelling are research components.
-- Training a 7B model is not required.
-- Production deployment is outside the assigned scope.
-- Experimental claims must be supported by recorded evidence.
-- Estimated costs must be distinguished from measured costs.
-
-## Delivery Schedule
+## Timeline
 
 - Enrollment: 2026-12-16
-- Target submission: 2026-12-30
-- Daily check-ins: specific completed work and technical findings.
+- Submission target: 2026-12-30
+- Daily check-ins: verified technical progress.
+EOF

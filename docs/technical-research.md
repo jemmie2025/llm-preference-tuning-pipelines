@@ -1,0 +1,45 @@
+# Preference Tuning: Method Comparison
+
+## Methods
+
+| Method | Objective | Data |
+|---|---|---|
+| SFT | Supervised next-token prediction | Demonstrations |
+| RLHF/PPO | Policy optimisation using learned rewards | Ranked responses |
+| DPO | Reference-relative preference optimisation | Preference pairs |
+| ORPO | Supervised loss with odds-ratio preference loss | Preference pairs |
+| KTO | Prospect-theoretic alignment | Binary feedback |
+
+## Decision Matrix
+
+| Method | Reference policy | Reward model | Selection rationale |
+|---|---|---|---|
+| SFT | No | No | Demonstrations adequately define desired behaviour |
+| RLHF/PPO | Typically yes | Yes | Online optimisation using learned rewards |
+| DPO | Yes | No | Offline optimisation with paired preferences |
+| ORPO | No | No | Joint supervised and preference optimisation |
+| KTO | Yes | No | Unpaired desirable and undesirable feedback |
+
+## Method Selection
+
+DPO is selected because UltraFeedback provides paired
+preferences and DPO supports controlled evaluation
+against a preserved baseline.
+
+QLoRA is proposed to reduce model-weight memory
+and trainable parameter requirements.
+
+## Data Quality
+
+UltraFeedback uses AI-generated preference annotations.
+Potential risks include label noise, evaluator bias,
+ambiguous preferences, duplicates and data leakage.
+
+## References
+
+- RLHF: https://arxiv.org/abs/2203.02155
+- DPO: https://arxiv.org/abs/2305.18290
+- ORPO: https://arxiv.org/abs/2403.07691
+- KTO: https://arxiv.org/abs/2402.01306
+- UltraFeedback: https://arxiv.org/abs/2310.01377
+- QLoRA: https://arxiv.org/abs/2305.14314
