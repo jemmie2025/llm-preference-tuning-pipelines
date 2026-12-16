@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Model weights and checkpoints
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Downloaded datasets and caches
+data/raw/
+.cache/
+huggingface_cache/
+
+# Training tools
+wandb/
+runs/
+.ipynb_checkpoints/
+
+# IDE and operating system
+.vscode/
+.DS_Store
