@@ -60,3 +60,24 @@ training.
 These results describe the inspected records only.
 
 Evidence: [source inspection](../results/source_inspection.json).
+
+## GPU Feasibility
+
+Validated Qwen2.5-1.5B on a Tesla T4 using NF4
+quantisation and FP16 computation.
+
+| Metric | Result |
+|---|---:|
+| Quantised linear layers | 196 |
+| Model loading time | 42.018 s |
+| Allocated VRAM | 1.093 GiB |
+| Peak allocated VRAM | 1.115 GiB |
+| Model forward pass | PASS |
+
+Evidence was reconstructed from the original Colab
+output after temporary runtime storage was lost.
+
+Results establish model-loading feasibility,
+not training performance.
+
+Evidence: [GPU validation](../results/gpu_validation.json).

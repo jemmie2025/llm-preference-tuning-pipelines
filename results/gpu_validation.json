@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-12-16T13:11:27.430535+00:00",
+  "evidence_provenance": {
+    "source": "Original Google Colab execution output",
+    "reconstructed": true,
+    "reason": "Temporary runtime storage was lost before download"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "vram_gib": 14.56,
+    "compute_capability": [7, 5]
+  },
+  "dependencies": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.20.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0",
+    "datasets": "5.0.1",
+    "huggingface-hub": "1.33.0",
+    "jedi": "0.19.2"
+  },
+  "dependency_check": "No broken requirements found.",
+  "model_validation": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "gpu": "Tesla T4",
+    "quantisation": "NF4",
+    "compute_dtype": "float16",
+    "quantised_linear_layers": 196,
+    "gpu_placement": "PASS",
+    "model_loading": "PASS",
+    "forward_pass": "PASS",
+    "load_time_seconds": 42.018,
+    "allocated_vram_gib": 1.093,
+    "peak_allocated_vram_gib": 1.115
+  }
+}
