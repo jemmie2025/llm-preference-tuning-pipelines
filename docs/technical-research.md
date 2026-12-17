@@ -89,3 +89,23 @@ The smoke test returned HTTP 200 and the expected
 pairwise preference verdict.
 
 Evidence: [Judge validation](../results/judge_validation.json).
+
+## Dataset Preparation
+
+Prepared and validated 300 training pairs, 50 validation
+pairs and 20 held-out prompts from pinned UltraFeedback sources.
+
+| Filtering metric | Count |
+|---|---:|
+| Inspection events | 489 |
+| Non-strict preferences | 63 |
+| Long prompts | 27 |
+| Long sequences | 8 |
+| Duplicate exclusions | 20 |
+| Identical responses | 1 |
+
+Disk-backed loading resolved the streaming-related
+shutdown failure. Repeated execution preserved all
+dataset checksums.
+
+Evidence: [Dataset manifest](../results/dataset_manifest.json).

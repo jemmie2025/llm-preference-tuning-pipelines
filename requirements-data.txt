@@ -25,6 +25,7 @@ pytz==2026.6
 PyYAML==6.0.5
 requests==2.34.2
 six==1.17.0
+tokenizers==0.21.4
 tqdm==4.70.2
 typing_extensions==4.16.0
 tzdata==2026.6

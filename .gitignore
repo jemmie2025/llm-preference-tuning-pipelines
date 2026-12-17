@@ -34,3 +34,6 @@ runs/
 # IDE and operating system
 .vscode/
 .DS_Store
+
+# Prepared dataset
+data/prepared/
