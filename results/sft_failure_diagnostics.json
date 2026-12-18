@@ -1,0 +1,10 @@
+{
+  "failed_batch": 8,
+  "completed_optimizer_updates": 0,
+  "gradient_scale": 65536.0,
+  "completed_training_logs": 0,
+  "trainable_tensors": 392,
+  "non_finite_gradient_tensors": 392,
+  "non_finite_parameter_tensors": 0,
+  "peak_vram_gib": 3.632
+}

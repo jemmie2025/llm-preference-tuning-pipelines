@@ -109,3 +109,36 @@ shutdown failure. Repeated execution preserved all
 dataset checksums.
 
 Evidence: [Dataset manifest](../results/dataset_manifest.json).
+
+## SFT Baseline and Training Stability
+
+The initial FP16 training attempt produced non-finite
+gradients across 392 trainable tensors before the first
+optimizer update.
+
+Reducing the initial gradient scale from 65,536 to 128
+and normalizing loss before backpropagation enabled
+completion of all 38 optimizer updates.
+
+### Performance Variability
+
+| Metric | Result |
+|---|---:|
+| Step duration p50 | 5.6938 s |
+| Step duration p95 | 9.6402 s |
+| Standard deviation | 1.6044 s |
+
+Measurements cover 36 full accumulation steps,
+excluding the first and final partial steps.
+
+### Checkpoint Validation
+
+Offline validation verified ZIP integrity, file sizes
+and SHA-256 checksums for six checkpoint artifacts.
+
+Independent restoration reproduced 759,680 next-token
+logits exactly across five validation probes.
+
+- [Failure diagnostics](../results/sft_failure_diagnostics.json)
+- [Training logs](../results/sft_training_logs.json)
+- [Restoration results](../results/sft_checkpoint_restoration.json)

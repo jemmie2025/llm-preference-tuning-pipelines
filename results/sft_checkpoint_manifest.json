@@ -1,0 +1,26 @@
+{
+  "README.md": {
+    "size_bytes": 5188,
+    "sha256": "c08355cbf52165af77bbf8e1aa205d2013147330ed5f14300ceb821e1f32cbd9"
+  },
+  "adapter_config.json": {
+    "size_bytes": 1197,
+    "sha256": "b8e31ee705b4a43ea5a5de07d499cbbd1656b9e5b2d02bb6d3cc7240f8c5f814"
+  },
+  "adapter_model.safetensors": {
+    "size_bytes": 73911112,
+    "sha256": "a50e9fedf08a1bb7b7492d749c3c1a8e291ef1700ce2f09d83422cd789d53a76"
+  },
+  "chat_template.jinja": {
+    "size_bytes": 2427,
+    "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5"
+  },
+  "tokenizer.json": {
+    "size_bytes": 11421892,
+    "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+  },
+  "tokenizer_config.json": {
+    "size_bytes": 697,
+    "sha256": "ddb9f850ca6559a928bb25d511f72e3c6eff81395334a4e0eeec670448333d09"
+  }
+}

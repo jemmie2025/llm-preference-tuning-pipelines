@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "gpu": "Tesla T4",
+  "quantisation": "NF4",
+  "compute_dtype": "float16",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "trainable_parameters": 18464768,
+  "total_parameters": 1562179072,
+  "trainable_percentage": 1.182,
+  "quantised_layers": 196,
+  "gradient_checkpointing": true,
+  "allocated_vram_gib": 1.578
+}

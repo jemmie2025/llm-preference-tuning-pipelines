@@ -1,0 +1,12 @@
+{
+  "validation_probes": 5,
+  "logit_values_compared": 759680,
+  "next_token_matches": 5,
+  "next_token_agreement_percent": 100.0,
+  "maximum_absolute_difference": 0.0,
+  "mean_absolute_difference": 0.0,
+  "exact_logit_match": true,
+  "numerical_consistency": true,
+  "relative_tolerance": 0.0001,
+  "absolute_tolerance": 0.0001
+}

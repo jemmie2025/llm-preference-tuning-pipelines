@@ -1,0 +1,34 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "tokenizer": "Qwen2Tokenizer",
+  "max_prompt_limit": 512,
+  "max_sequence_limit": 1024,
+  "checks": [
+    "Record counts",
+    "Prompt token lengths",
+    "Chosen and rejected sequence lengths",
+    "Prompt prefix consistency for preference pairs"
+  ],
+  "results": {
+    "train": {
+      "records": 300,
+      "max_prompt_tokens": 504,
+      "max_sequence_tokens": 1024,
+      "prefix_mismatches": 0
+    },
+    "validation": {
+      "records": 50,
+      "max_prompt_tokens": 376,
+      "max_sequence_tokens": 986,
+      "prefix_mismatches": 0
+    },
+    "held_out": {
+      "records": 20,
+      "max_prompt_tokens": 250,
+      "max_sequence_tokens": 0,
+      "prefix_mismatches": 0
+    }
+  },
+  "status": "PASS"
+}

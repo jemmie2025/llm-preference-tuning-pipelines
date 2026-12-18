@@ -1,0 +1,13 @@
+{
+  "gpu": "Tesla T4",
+  "sequence_length": 1024,
+  "loss": 1.794742,
+  "gradient_norm": 0.73416,
+  "gradient_tensors": 392,
+  "duration_seconds": 2.176,
+  "peak_allocated_vram_gib": 4.222,
+  "forward_pass": "PASS",
+  "backward_pass": "PASS",
+  "finite_gradients": "PASS",
+  "optimizer_updates": 0
+}

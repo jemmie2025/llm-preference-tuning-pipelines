@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "evaluation_stage": "post_sft",
+  "validation_examples": 50,
+  "supervised_tokens": 12725,
+  "validation_loss": 1.200286,
+  "perplexity": 3.321065,
+  "validation_duration_seconds": 23.714,
+  "peak_allocated_vram_gib": 3.119,
+  "loss_weighting": "supervised_token_count",
+  "finite_loss": true
+}

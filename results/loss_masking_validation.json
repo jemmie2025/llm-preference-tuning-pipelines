@@ -1,0 +1,22 @@
+{
+  "train": {
+    "examples": 300,
+    "masked_prompt_tokens": 31028,
+    "supervised_tokens": 84315,
+    "max_sequence_length": 1024,
+    "mean_sequence_length": 384.48,
+    "prompt_masking": "PASS",
+    "eos_supervision": "PASS",
+    "response_supervision": "PASS"
+  },
+  "validation": {
+    "examples": 50,
+    "masked_prompt_tokens": 5603,
+    "supervised_tokens": 12725,
+    "max_sequence_length": 928,
+    "mean_sequence_length": 366.56,
+    "prompt_masking": "PASS",
+    "eos_supervision": "PASS",
+    "response_supervision": "PASS"
+  }
+}

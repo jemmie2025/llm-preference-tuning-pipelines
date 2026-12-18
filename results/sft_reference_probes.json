@@ -1,0 +1,37 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "probe_count": 5,
+  "logits_shape": [
+    5,
+    151936
+  ],
+  "probes": [
+    {
+      "validation_index": 0,
+      "prompt_sha256": "132e67203f3444ec6c0e6d1d4843becebcaff1d87a92a5094e5af134c6d5d737",
+      "next_token_id": 22555
+    },
+    {
+      "validation_index": 10,
+      "prompt_sha256": "a6a017d6c5af301e26970e8f122b520ebe915ef198594d77936d7ff29134fadd",
+      "next_token_id": 22555
+    },
+    {
+      "validation_index": 20,
+      "prompt_sha256": "4a5956ffe06d1123e9f1215dbf76d8e695b955f67cd8f5e74f6d9e94052c4fc2",
+      "next_token_id": 576
+    },
+    {
+      "validation_index": 30,
+      "prompt_sha256": "243885e1a79840475dc7d3a2fbe4543a65ebb300685bfa0aafb51d9b421742ac",
+      "next_token_id": 576
+    },
+    {
+      "validation_index": 40,
+      "prompt_sha256": "fbf2e88200939b3070d34355ee2249b5bd4f81d6ff40b502f44bbc7f90cd9ac4",
+      "next_token_id": 576
+    }
+  ],
+  "finite_logits": true
+}
