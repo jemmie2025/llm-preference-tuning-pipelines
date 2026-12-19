@@ -35,6 +35,17 @@ Timing percentiles cover 36 full accumulation steps,
 excluding the initial step and final partial step.
 Run-to-run variability remains unmeasured.
 
+## DPO Smoke Test
+
+Executed three optimizer updates on 24 UltraFeedback
+preference pairs using the SFT checkpoint.
+
+- Initial DPO loss matched ln(2) within tolerance.
+- Gradients remained finite across all updates.
+- The reference adapter remained unchanged.
+- The original policy adapter was restored.
+- Peak allocated VRAM was 6.487 GiB.
+
 ## Validation
 
 - Dataset SHA-256 checksums and prompt uniqueness.
@@ -52,8 +63,13 @@ Prepare and validate the dataset using Python 3.10.
     python scripts/prepare_dataset.py
     python scripts/validate_dataset.py
 
-The consolidated training notebook has passed static
-checks. Independent end-to-end reproduction remains pending.
+Validate the recorded SFT and DPO evidence.
+
+    python scripts/validate_sft_results.py
+    python scripts/validate_dpo_results.py
+
+Both notebooks passed static checks. Independent
+end-to-end reproduction remains pending.
 
 ## Documentation and Evidence
 
@@ -67,8 +83,15 @@ checks. Independent end-to-end reproduction remains pending.
 - [Validation results](results/sft_validation.json)
 - [Checkpoint restoration](results/sft_checkpoint_restoration.json)
 
+- [DPO smoke test notebook](notebooks/dpo-smoke-test.ipynb)
+- [DPO smoke test results](results/dpo_smoke_test.json)
+- [DPO evidence validator](scripts/validate_dpo_results.py)
+
 ## Status
 
-SFT baseline training and checkpoint validation are complete.
-DPO training, held-out preference evaluation and 7B cost
-estimation for 10,000 preference pairs remain pending.
+Completed SFT baseline training, checkpoint validation
+and a three-step DPO smoke test.
+
+Remaining work includes full DPO training on 300 pairs,
+LLM-judge evaluation on 20 held-out prompts and cost
+estimation for a 7B model using 10,000 preference pairs.

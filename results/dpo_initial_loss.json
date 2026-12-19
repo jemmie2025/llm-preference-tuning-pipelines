@@ -1,0 +1,46 @@
+{
+  "beta": 0.1,
+  "pairs_checked": 5,
+  "expected_loss": 0.6931471805599453,
+  "mean_initial_loss": 0.6931471824645996,
+  "maximum_absolute_margin": 0.0,
+  "optimizer_updates": 0,
+  "peak_allocated_vram_gib": 3.986,
+  "checks": [
+    {
+      "training_index": 0,
+      "loss": 0.6931471824645996,
+      "chosen_logp_difference": 0.0,
+      "rejected_logp_difference": 0.0,
+      "reward_margin": 0.0
+    },
+    {
+      "training_index": 1,
+      "loss": 0.6931471824645996,
+      "chosen_logp_difference": 0.0,
+      "rejected_logp_difference": 0.0,
+      "reward_margin": 0.0
+    },
+    {
+      "training_index": 2,
+      "loss": 0.6931471824645996,
+      "chosen_logp_difference": 0.0,
+      "rejected_logp_difference": 0.0,
+      "reward_margin": 0.0
+    },
+    {
+      "training_index": 3,
+      "loss": 0.6931471824645996,
+      "chosen_logp_difference": 0.0,
+      "rejected_logp_difference": 0.0,
+      "reward_margin": 0.0
+    },
+    {
+      "training_index": 4,
+      "loss": 0.6931471824645996,
+      "chosen_logp_difference": 0.0,
+      "rejected_logp_difference": 0.0,
+      "reward_margin": 0.0
+    }
+  ]
+}

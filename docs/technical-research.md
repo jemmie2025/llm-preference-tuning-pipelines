@@ -142,3 +142,34 @@ logits exactly across five validation probes.
 - [Failure diagnostics](../results/sft_failure_diagnostics.json)
 - [Training logs](../results/sft_training_logs.json)
 - [Restoration results](../results/sft_checkpoint_restoration.json)
+
+## DPO Training Smoke Test
+
+Initialized independent policy and frozen reference models
+from the same SFT checkpoint.
+
+| Metric | Result |
+|---|---:|
+| Preference pairs | 24 |
+| Optimizer updates | 3 |
+| Learning rate | 5e-6 |
+| DPO beta | 0.1 |
+| Initial loss | 0.693147 |
+| Execution time | 71.218 s |
+| Peak allocated VRAM | 6.487 GiB |
+| Step duration range | 20.29–27.61 s |
+
+All three pre-clipping gradient norms exceeded 1.0.
+Gradients remained finite throughout the test.
+
+Adapter fingerprints confirmed policy weight changes,
+an unchanged reference adapter and successful restoration
+of the initial policy.
+
+Offline checks verified recorded losses, optimizer counts,
+gradient metrics, timing and adapter fingerprint relationships.
+
+The smoke test establishes optimization feasibility.
+Preference improvement requires held-out evaluation.
+
+[Execution evidence](../results/dpo_smoke_test.json)

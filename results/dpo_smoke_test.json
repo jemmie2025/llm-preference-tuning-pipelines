@@ -1,0 +1,54 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "gpu": "Tesla T4",
+  "method": "DPO",
+  "beta": 0.1,
+  "learning_rate": 5e-06,
+  "gradient_accumulation": 8,
+  "preference_pairs": 24,
+  "optimizer_updates": 3,
+  "duration_seconds": 71.218,
+  "peak_allocated_vram_gib": 6.487,
+  "initial_policy_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "updated_policy_sha256": "fe27242574316dbf6721f30e82bca08b99ae1d960eec489d10ecd97ed78b186e",
+  "initial_reference_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "final_reference_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "policy_weights_changed": true,
+  "reference_adapter_unchanged": true,
+  "finite_gradients": true,
+  "steps": [
+    {
+      "step": 1,
+      "pairs": 8,
+      "loss": 0.693147,
+      "mean_reward_margin": 0.0,
+      "strict_reward_accuracy": 0.0,
+      "gradient_norm_before_clipping": 6.777328,
+      "gradient_scale": 128.0,
+      "duration_seconds": 27.6131
+    },
+    {
+      "step": 2,
+      "pairs": 8,
+      "loss": 0.692413,
+      "mean_reward_margin": 0.001491,
+      "strict_reward_accuracy": 0.5,
+      "gradient_norm_before_clipping": 7.661264,
+      "gradient_scale": 128.0,
+      "duration_seconds": 23.3115
+    },
+    {
+      "step": 3,
+      "pairs": 8,
+      "loss": 0.689658,
+      "mean_reward_margin": 0.007,
+      "strict_reward_accuracy": 0.875,
+      "gradient_norm_before_clipping": 5.766322,
+      "gradient_scale": 128.0,
+      "duration_seconds": 20.2908
+    }
+  ],
+  "restored_policy_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "initial_policy_restored": true
+}

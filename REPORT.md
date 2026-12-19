@@ -56,6 +56,37 @@ and [stability analysis](docs/technical-research.md).
 
 ## 7. DPO Training Results and Stability
 
+### DPO Smoke Test
+
+Initialized the trainable policy and frozen reference
+from the same SFT checkpoint.
+
+| Metric | Result |
+|---|---:|
+| Preference pairs | 24 |
+| Optimizer updates | 3 |
+| DPO beta | 0.1 |
+| Learning rate | 5e-6 |
+| Expected initial loss | 0.693147 |
+| Observed initial loss | 0.693147 |
+| Execution time | 71.218 s |
+| Peak allocated VRAM | 6.487 GiB |
+| Step duration range | 20.29–27.61 s |
+
+Gradients remained finite. All three updates required
+gradient clipping at a maximum norm of 1.0.
+
+Adapter fingerprints confirmed policy weight changes,
+an unchanged reference adapter and restoration of
+the original SFT policy.
+
+These results demonstrate successful DPO optimization
+on a small training subset. Preference improvement
+has not yet been measured.
+
+[Smoke test evidence](results/dpo_smoke_test.json)
+and [initial loss validation](results/dpo_initial_loss.json).
+
 ## 8. Before-and-After LLM Judge Evaluation
 
 ## 9. Infrastructure Cost Estimation

@@ -1,0 +1,12 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "gpu": "Tesla T4",
+  "policy_adapter_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "reference_adapter_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "adapter_tensors_per_model": 392,
+  "trainable_policy_parameters": 18464768,
+  "trainable_reference_parameters": 0,
+  "identical_initial_adapters": true,
+  "allocated_vram_gib": 3.157
+}
