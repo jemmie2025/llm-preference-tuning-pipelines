@@ -46,6 +46,33 @@ preference pairs using the SFT checkpoint.
 - The original policy adapter was restored.
 - Peak allocated VRAM was 6.487 GiB.
 
+## Full DPO Training
+
+Trained Qwen2.5-1.5B using 300 UltraFeedback preference
+pairs, NF4 QLoRA and a frozen SFT reference.
+
+| Metric | Result |
+|---|---:|
+| Optimizer updates | 38 |
+| Mean training loss | 0.665503 |
+| Mean validation loss | 0.672236 |
+| Validation reward accuracy | 64% (32/50) |
+| Training duration | 524.545 s |
+| Peak allocated VRAM | 6.579 GiB |
+| Step duration p50 | 13.424 s |
+| Step duration p95 | 17.985 s |
+| Step duration standard deviation | 2.336 s |
+
+Timing statistics cover 36 full optimizer steps,
+excluding the first and final partial steps.
+
+Validation reward accuracy measures positive implicit
+reward margins. Held-out LLM-judge evaluation is separate.
+
+[Training notebook](notebooks/dpo-training.ipynb) ·
+[Training results](results/dpo_training/dpo_training_summary.json) ·
+[Validation results](results/dpo_training/dpo_validation_summary.json)
+
 ## Validation
 
 - Dataset SHA-256 checksums and prompt uniqueness.
@@ -67,8 +94,9 @@ Validate the recorded SFT and DPO evidence.
 
     python scripts/validate_sft_results.py
     python scripts/validate_dpo_results.py
+    python scripts/validate_dpo_training.py
 
-Both notebooks passed static checks. Independent
+All three notebooks passed static checks. Independent
 end-to-end reproduction remains pending.
 
 ## Documentation and Evidence
@@ -89,9 +117,9 @@ end-to-end reproduction remains pending.
 
 ## Status
 
-Completed SFT baseline training, checkpoint validation
-and a three-step DPO smoke test.
+Completed SFT baseline training, DPO optimization
+and validation on 50 preference pairs.
 
-Remaining work includes full DPO training on 300 pairs,
-LLM-judge evaluation on 20 held-out prompts and cost
-estimation for a 7B model using 10,000 preference pairs.
+Remaining work includes checkpoint inference verification,
+LLM-judge evaluation on 20 held-out prompts, comparative
+analysis and 7B infrastructure cost estimation.

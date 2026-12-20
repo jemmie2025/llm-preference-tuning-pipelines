@@ -1,0 +1,20 @@
+{
+  "train": {
+    "pairs": 300,
+    "max_prompt_tokens": 504,
+    "max_chosen_sequence": 1024,
+    "max_rejected_sequence": 995,
+    "strict_preferences": true,
+    "prompt_prefix_consistency": true,
+    "distinct_response_tokens": true
+  },
+  "validation": {
+    "pairs": 50,
+    "max_prompt_tokens": 376,
+    "max_chosen_sequence": 928,
+    "max_rejected_sequence": 986,
+    "strict_preferences": true,
+    "prompt_prefix_consistency": true,
+    "distinct_response_tokens": true
+  }
+}

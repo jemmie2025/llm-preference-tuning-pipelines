@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "method": "DPO",
+  "quantisation": "NF4",
+  "compute_dtype": "float16",
+  "gpu": "Tesla T4",
+  "training_pairs": 300,
+  "validation_pairs": 50,
+  "epochs": 1,
+  "beta": 0.1,
+  "optimizer": "AdamW",
+  "learning_rate": 5e-06,
+  "weight_decay": 0.0,
+  "gradient_accumulation": 8,
+  "max_gradient_norm": 1.0,
+  "initial_gradient_scale": 128.0,
+  "seed": 42,
+  "expected_optimizer_updates": 38,
+  "final_partial_batch_pairs": 4
+}

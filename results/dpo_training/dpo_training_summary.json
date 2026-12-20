@@ -1,0 +1,36 @@
+{
+  "run_id": "dpo-20261220-144549",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "method": "DPO",
+  "gpu": "Tesla T4",
+  "training_pairs": 300,
+  "epochs": 1,
+  "optimizer_updates": 38,
+  "mean_training_loss": 0.6655025787154834,
+  "mean_reward_margin": 0.0593511122634906,
+  "strict_training_reward_accuracy": 0.7366666666666667,
+  "training_duration_seconds": 524.5450885730006,
+  "training_pairs_per_second": 0.5719241425291682,
+  "peak_allocated_vram_gib": 6.579217433929443,
+  "gradient_clipping": {
+    "threshold": 1.0,
+    "clipped_updates": 38,
+    "maximum_pre_clipping_norm": 11.64411735534668
+  },
+  "step_timing": {
+    "observations": 36,
+    "p50_seconds": 13.423930934000055,
+    "p95_seconds": 17.985424937250173,
+    "mean_seconds": 13.956161864472177,
+    "std_seconds": 2.336027449228219
+  },
+  "timing_methodology": "Within-run step durations excluding the first and partial final step. Step timings exclude log writes and checkpoint saves. Total duration includes intermediate checkpoint saves.",
+  "initial_policy_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "final_policy_sha256": "8b23a9ea14a82fc2e76013d9160f2dadc6cf21df6f02d8a973ef969012f722ac",
+  "initial_reference_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "final_reference_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "policy_weights_changed": true,
+  "reference_adapter_unchanged": true,
+  "finite_gradients": true
+}

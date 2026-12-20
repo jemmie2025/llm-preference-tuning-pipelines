@@ -87,6 +87,39 @@ has not yet been measured.
 [Smoke test evidence](results/dpo_smoke_test.json)
 and [initial loss validation](results/dpo_initial_loss.json).
 
+### Full DPO Training
+
+Trained the SFT-initialized policy for one epoch on
+300 preference pairs using a single NVIDIA Tesla T4.
+
+The frozen reference retained the original SFT adapter.
+Training used a custom PyTorch DPO loop, AdamW,
+a learning rate of 5e-6 and beta of 0.1.
+
+| Metric | Training | Validation |
+|---|---:|---:|
+| Preference pairs | 300 | 50 |
+| Mean DPO loss | 0.665503 | 0.672236 |
+| Mean reward margin | 0.059351 | 0.049856 |
+| Strict reward accuracy | 73.67% | 64.00% |
+
+The policy completed 38 optimizer updates in 524.545 seconds
+with peak allocated GPU memory of 6.579 GiB.
+
+All updates required gradient clipping at a maximum norm
+of 1.0. The largest recorded pre-clipping norm was 11.6441.
+Gradients remained finite throughout the run.
+
+The validation set produced 32 positive and 18 negative
+reward margins, with no ties.
+
+Training metrics were collected during optimization.
+Validation metrics were calculated using the final policy.
+These results do not establish generated response quality.
+
+[Training evidence](results/dpo_training/dpo_training_summary.json)
+and [validation evidence](results/dpo_training/dpo_validation_summary.json).
+
 ## 8. Before-and-After LLM Judge Evaluation
 
 ## 9. Infrastructure Cost Estimation

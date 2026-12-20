@@ -1,0 +1,55 @@
+{
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323"
+  },
+  "dataset": {
+    "id": "HuggingFaceH4/ultrafeedback_binarized",
+    "revision": "3949bf5f8c17c394422ccfab0c31ea9c20bdeb85"
+  },
+  "seed": 42,
+  "shuffle_buffer": 1000,
+  "loading_mode": "local_disk_backed",
+  "max_sequence_tokens": 1024,
+  "max_prompt_tokens": 512,
+  "statistics": {
+    "held_out": {
+      "inspected": 24,
+      "non_strict_preference": 4,
+      "selected": 20
+    },
+    "validation": {
+      "inspected": 90,
+      "duplicate_prompt": 20,
+      "non_strict_preference": 16,
+      "long_prompt": 3,
+      "long_sequence": 1,
+      "selected": 50
+    },
+    "train": {
+      "inspected": 375,
+      "non_strict_preference": 43,
+      "long_prompt": 24,
+      "long_sequence": 7,
+      "identical_responses": 1,
+      "selected": 300
+    }
+  },
+  "files": {
+    "train": {
+      "path": "data/prepared/train.jsonl",
+      "records": 300,
+      "sha256": "c36a9afa719458ff039bfa35bacda154364273387d16e325c49e699b0e9a4e14"
+    },
+    "validation": {
+      "path": "data/prepared/validation.jsonl",
+      "records": 50,
+      "sha256": "9c71b40fd89b7240ba22bd81628e940ebc8a5a784940eb7f9fe610205df6b9ac"
+    },
+    "held_out": {
+      "path": "data/prepared/held_out.jsonl",
+      "records": 20,
+      "sha256": "e9db532602d5ccb751a14abc8cc7a218f71a293b0197f160e2ede3245ab9704e"
+    }
+  }
+}

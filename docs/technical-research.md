@@ -173,3 +173,40 @@ The smoke test establishes optimization feasibility.
 Preference improvement requires held-out evaluation.
 
 [Execution evidence](../results/dpo_smoke_test.json)
+
+## Full DPO Training
+
+Executed one epoch on 300 preference pairs using
+a single Tesla T4, NF4 QLoRA and FP16 computation.
+
+### Performance and Stability
+
+| Metric | Result |
+|---|---:|
+| Training throughput | 0.572 pairs/s |
+| Median step duration | 13.424 s |
+| p95 step duration | 17.985 s |
+| Step duration standard deviation | 2.336 s |
+| Clipped optimizer updates | 38/38 |
+| Maximum pre-clipping gradient norm | 11.6441 |
+| Validation duration | 38.913 s |
+
+Timing statistics describe within-run variability across
+36 full steps, excluding the first and final partial steps.
+Run-to-run variability remains unmeasured.
+
+### Offline Verification
+
+Recalculated pair-level losses, aggregate reward metrics,
+training order, gradient clipping frequency, throughput
+and step timing statistics from exported records.
+
+Verified both archive checksums and the sizes and
+SHA-256 checksums of six checkpoint files.
+
+The recorded reference adapter fingerprint remained
+unchanged. Checkpoint inference restoration has not
+yet been verified.
+
+[Evidence validator](../scripts/validate_dpo_training.py)
+and [execution environment](../results/dpo_training/dpo_environment.json).

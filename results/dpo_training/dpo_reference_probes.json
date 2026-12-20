@@ -1,0 +1,38 @@
+{
+  "run_id": "dpo-20261220-144549",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "probe_count": 5,
+  "logits_shape": [
+    5,
+    151936
+  ],
+  "finite_logits": true,
+  "probes": [
+    {
+      "validation_index": 0,
+      "prompt_id": "fba0a480a4335d5e92153ff7d03e9ffe46a9e4ef4bd54c9bdd13bd969ff2c969",
+      "next_token_id": 22555
+    },
+    {
+      "validation_index": 10,
+      "prompt_id": "1771cc40ebfb01366dd86a3e3643d30f5a95b59875b42e053106fcf6db8ff29d",
+      "next_token_id": 22555
+    },
+    {
+      "validation_index": 20,
+      "prompt_id": "441926a4665948dbd3df7acf44a4cd1fa5c6e3bcf3586843ec789c3a5988266a",
+      "next_token_id": 576
+    },
+    {
+      "validation_index": 30,
+      "prompt_id": "ea6a62f018d982e0173bfe5905ea0255a95fb675547eeed367715aee095cd587",
+      "next_token_id": 576
+    },
+    {
+      "validation_index": 40,
+      "prompt_id": "d83fd7656543e3e492b1c4b292d9c954b6cffacd8286b4bdab7247b39e8b7232",
+      "next_token_id": 576
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "dpo-20261220-144549",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "evaluation_stage": "post_dpo",
+  "validation_pairs": 50,
+  "beta": 0.1,
+  "mean_validation_loss": 0.6722364723682404,
+  "mean_reward_margin": 0.0498562575224787,
+  "mean_chosen_reward": -0.06096306617837399,
+  "mean_rejected_reward": -0.11081932349829003,
+  "positive_margins": 32,
+  "negative_margins": 18,
+  "tied_margins": 0,
+  "strict_reward_accuracy": 0.64,
+  "validation_duration_seconds": 38.913189930000044,
+  "peak_allocated_vram_gib": 4.48134183883667,
+  "finite_metrics": true,
+  "policy_adapter_unchanged": true,
+  "reference_adapter_unchanged": true
+}
