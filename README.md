@@ -16,7 +16,7 @@ infrastructure cost estimation.
 | Training pairs | 300 |
 | Validation pairs | 50 |
 | Held-out prompts | 20 |
-| Planned LLM judge | GPT-OSS 120B via Groq |
+| LLM judge | GPT-OSS 120B via Groq |
 
 ## SFT Baseline Results
 
@@ -73,6 +73,27 @@ reward margins. Held-out LLM-judge evaluation is separate.
 [Training results](results/dpo_training/dpo_training_summary.json) ·
 [Validation results](results/dpo_training/dpo_validation_summary.json)
 
+## Held-Out Preference Evaluation
+
+Compared SFT and DPO responses on 20 held-out prompts
+using GPT-OSS 120B via Groq. Each response pair was
+judged in both orders with model identities concealed.
+
+| Outcome | Count | Rate |
+|---|---:|---:|
+| SFT wins | 2 | 10% |
+| DPO wins | 3 | 15% |
+| Ties | 8 | 40% |
+| Ordering disagreements | 7 | 35% |
+
+DPO recorded one additional win. The small sample,
+ordering disagreements and 256-token generation limit
+restrict conclusions about preference improvement.
+
+[Generation notebook](notebooks/dpo-held-out-evaluation.ipynb) ·
+[Judge implementation](scripts/evaluate_preferences.py) ·
+[Evaluation results](results/evaluation/judge_summary.json)
+
 ## Validation
 
 - Dataset SHA-256 checksums and prompt uniqueness.
@@ -95,8 +116,9 @@ Validate the recorded SFT and DPO evidence.
     python scripts/validate_sft_results.py
     python scripts/validate_dpo_results.py
     python scripts/validate_dpo_training.py
+    python scripts/validate_preference_evaluation.py
 
-All three notebooks passed static checks. Independent
+All four notebooks passed static checks. Independent
 end-to-end reproduction remains pending.
 
 ## Documentation and Evidence
@@ -117,9 +139,9 @@ end-to-end reproduction remains pending.
 
 ## Status
 
-Completed SFT baseline training, DPO optimization
-and validation on 50 preference pairs.
+Completed SFT and DPO training, checkpoint restoration,
+validation on 50 preference pairs and LLM-judge evaluation
+on 20 held-out prompts.
 
-Remaining work includes checkpoint inference verification,
-LLM-judge evaluation on 20 held-out prompts, comparative
-analysis and 7B infrastructure cost estimation.
+Remaining work includes the 7B cost estimate for 10,000
+preference pairs and completion of the technical report.

@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "gpu": "Tesla T4",
+  "held_out_prompts": 20,
+  "total_responses": 40,
+  "generation_config": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 256,
+    "use_cache": true,
+    "pad_token_id": 151643,
+    "eos_token_id": 151643
+  },
+  "sft_empty_responses": 0,
+  "dpo_empty_responses": 0,
+  "sft_token_limit_reached": 13,
+  "dpo_token_limit_reached": 13,
+  "identical_responses": 3,
+  "generation_duration_seconds": 846.975,
+  "peak_allocated_vram_gib": 3.624,
+  "response_file_sha256": "38848409e23a0e74d67ae5c95e34ea0445abf7188ed5d3f07448d176752e5680"
+}

@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "gpu": "Tesla T4",
+  "validation_probes": 5,
+  "logit_values_compared": 759680,
+  "next_token_matches": 5,
+  "next_token_agreement_percent": 100.0,
+  "maximum_absolute_difference": 0.0,
+  "mean_absolute_difference": 0.0,
+  "exact_logit_match": true,
+  "numerical_consistency": true,
+  "relative_tolerance": 0.0001,
+  "absolute_tolerance": 0.0001,
+  "sft_adapter_sha256": "94e552eeee0219a702b3ab0bc685ee571d03bfc3d90d094dd870af2481a19e3b",
+  "dpo_adapter_sha256": "8b23a9ea14a82fc2e76013d9160f2dadc6cf21df6f02d8a973ef969012f722ac"
+}

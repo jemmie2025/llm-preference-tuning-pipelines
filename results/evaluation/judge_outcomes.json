@@ -1,0 +1,182 @@
+[
+  {
+    "prompt_id": "cb0063e429e466a6fab45c904b7262b73694cbfaf43ec7d6a0a367c289dcf65e",
+    "identical_responses": false,
+    "judgments": [
+      "sft",
+      "dpo"
+    ],
+    "outcome": "disagreement"
+  },
+  {
+    "prompt_id": "770a563cb403af6024845c01954a3b86a89d11e22e2e3732820fe25c4d90099f",
+    "identical_responses": false,
+    "judgments": [
+      "dpo",
+      "dpo"
+    ],
+    "outcome": "dpo"
+  },
+  {
+    "prompt_id": "06c4ea156da4127ecd3cb1a8f6cf1bb67a05940e7b8f408a99437388b3000e05",
+    "identical_responses": false,
+    "judgments": [
+      "sft",
+      "sft"
+    ],
+    "outcome": "sft"
+  },
+  {
+    "prompt_id": "c4557744f0b79b5a1747199f2b136eea2e2a8fb20f846dd064f5b0527be2914a",
+    "identical_responses": true,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  },
+  {
+    "prompt_id": "76666b9b678aabdb56fef4a96f92137c1f6ceac3c2826914a8bef806c19cd2d1",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "dpo"
+    ],
+    "outcome": "disagreement"
+  },
+  {
+    "prompt_id": "a02e491f91f73d601cccdf578e987e1909451ba1fbfa134b767b7055b8ae498f",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  },
+  {
+    "prompt_id": "fe477b8c9e6aa8436a8c2e2568d3fcca87b7cb2647782b7a520f143dd772e42c",
+    "identical_responses": false,
+    "judgments": [
+      "sft",
+      "dpo"
+    ],
+    "outcome": "disagreement"
+  },
+  {
+    "prompt_id": "84dbe3e82a285ecad8d6b3add4c6ccb770a5972b07836c86e1d637bf79b09859",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "sft"
+    ],
+    "outcome": "disagreement"
+  },
+  {
+    "prompt_id": "dcd61fca20e845e537790482c1468f7c6ff745500bd57ff587515fe36cdba05b",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "sft"
+    ],
+    "outcome": "disagreement"
+  },
+  {
+    "prompt_id": "efe9cfeff822718e7c3095374003677d9088df1a33fecdab5bd4016e20d0e8d0",
+    "identical_responses": false,
+    "judgments": [
+      "dpo",
+      "dpo"
+    ],
+    "outcome": "dpo"
+  },
+  {
+    "prompt_id": "782ec2db1c0f13d4147b05577186a2b03455e721ef654b3685a729228ed86652",
+    "identical_responses": true,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  },
+  {
+    "prompt_id": "864e8dc3500727bc845e3f60cfd4ae830088b1c64563b42df40429cced236926",
+    "identical_responses": false,
+    "judgments": [
+      "sft",
+      "sft"
+    ],
+    "outcome": "sft"
+  },
+  {
+    "prompt_id": "bf9fe39a723f0d9e9dc863b447da24e477b9bf309018af28eddc73689c7a868b",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "dpo"
+    ],
+    "outcome": "disagreement"
+  },
+  {
+    "prompt_id": "af7fd6f0859c60ced79ae14d2bf80dfbf0c998a52c9f6cc393fe1d3b380353ee",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  },
+  {
+    "prompt_id": "d59c13a3f04bdfa1a2f6a6086c9da271aceb62b34d9cba2ed15b2648fead4896",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  },
+  {
+    "prompt_id": "0382ca1d7acbc9006104690f41bafbd74f3b2689caf74d968f807984a0788e00",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  },
+  {
+    "prompt_id": "43037ecfdd7ca42e5f636685f1c2cd7e122ca311e46555bd80ba824365af0e55",
+    "identical_responses": false,
+    "judgments": [
+      "dpo",
+      "dpo"
+    ],
+    "outcome": "dpo"
+  },
+  {
+    "prompt_id": "3871d61b70ad7069049354c9c01716efb22a363d246da0ca23dd0b3f34b06524",
+    "identical_responses": false,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  },
+  {
+    "prompt_id": "bd1312c023261c4f25f3957e6118c0d2305123b84f950800297f547fd2f6839d",
+    "identical_responses": false,
+    "judgments": [
+      "dpo",
+      "sft"
+    ],
+    "outcome": "disagreement"
+  },
+  {
+    "prompt_id": "b7c449776b68933d3f652ee025158aa5a382184031cc4956a6842f15c7b12a7b",
+    "identical_responses": true,
+    "judgments": [
+      "tie",
+      "tie"
+    ],
+    "outcome": "tie"
+  }
+]

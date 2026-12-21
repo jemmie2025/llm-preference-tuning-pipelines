@@ -205,8 +205,61 @@ Verified both archive checksums and the sizes and
 SHA-256 checksums of six checkpoint files.
 
 The recorded reference adapter fingerprint remained
-unchanged. Checkpoint inference restoration has not
-yet been verified.
+unchanged. Subsequent inference restoration checks are
+documented below.
 
 [Evidence validator](../scripts/validate_dpo_training.py)
 and [execution environment](../results/dpo_training/dpo_environment.json).
+
+## Held-Out Evaluation Verification
+
+### Checkpoint Restoration
+
+Verified 16 evaluation input checksums and restored
+independent frozen SFT and DPO models.
+
+Both adapter fingerprints matched their recorded values,
+covering 392 LoRA tensors per model.
+
+Compared restored DPO inference against five saved
+validation probes.
+
+| Verification metric | Result |
+|---|---:|
+| Logit values compared | 759,680 |
+| Next-token matches | 5/5 |
+| Maximum absolute difference | 0.0 |
+| Mean absolute difference | 0.0 |
+
+The restored DPO checkpoint reproduced all recorded
+logits exactly across these five probes.
+
+### Response Generation
+
+| Metric | Result |
+|---|---:|
+| Held-out prompts | 20 |
+| Generated responses | 40 |
+| Empty responses | 0 |
+| Identical response pairs | 3 |
+| Generation duration | 846.975 s |
+| Peak allocated VRAM | 3.624 GiB |
+
+Each model reached the 256-token generation limit on
+65% of prompts, potentially affecting completeness.
+
+### Offline Evaluation Checks
+
+Verified response checksums, original prompt alignment,
+judgment coverage and reversed response ordering.
+
+Reconstructed all 20 outcomes from 40 recorded judgments
+and recalculated model win rates, tie rates and order
+agreement without additional judge API calls.
+
+Offline validation confirmed the recorded calculations.
+Judge repeatability across independent runs was not measured.
+
+[Checkpoint restoration](../results/evaluation/dpo_checkpoint_restoration.json) ·
+[Judge records](../results/evaluation/judge_records.jsonl) ·
+[Evidence validator](../scripts/validate_preference_evaluation.py)

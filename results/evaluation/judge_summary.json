@@ -1,0 +1,21 @@
+{
+  "judge": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "held_out_prompts": 20,
+  "valid_judgments": 40,
+  "sft_wins": 2,
+  "dpo_wins": 3,
+  "ties": 8,
+  "order_disagreements": 7,
+  "sft_win_rate_percent": 10.0,
+  "dpo_win_rate_percent": 15.0,
+  "tie_rate_percent": 40.0,
+  "disagreement_rate_percent": 35.0,
+  "identical_response_pairs": 3,
+  "raw_order_agreement_percent": 65.0,
+  "scoring_rule": "Both orders must agree for a model win. Identical responses are ties. Other inconsistent judgments are reported as disagreements.",
+  "input_sha256": "38848409e23a0e74d67ae5c95e34ea0445abf7188ed5d3f07448d176752e5680",
+  "protocol_sha256": "236c65f1bac50db2e0903ea4de9e96de2a6ec863eadaecd7d9b0205883aa0a4a",
+  "session_duration_seconds": 342.205
+}

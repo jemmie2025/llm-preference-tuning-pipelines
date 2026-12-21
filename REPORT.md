@@ -167,6 +167,62 @@ and [validation evidence](results/dpo_training/dpo_validation_summary.json).
 
 ## 8. Before-and-After LLM Judge Evaluation
 
+### Evaluation Protocol
+
+Evaluated the SFT baseline and DPO-tuned model on the
+same 20 held-out UltraFeedback prompts.
+
+Both models used greedy decoding with a maximum of
+256 new tokens. All 40 generated responses were non-empty.
+
+GPT-OSS 120B via Groq evaluated correctness, relevance,
+instruction following, completeness, clarity and safety
+at temperature zero.
+
+Model identities were concealed. Each pair was evaluated
+in both response orders, producing 40 valid judgments.
+
+### Scoring Method
+
+A model received a win when both judgments selected
+the same model after reversing response order.
+
+Identical responses and consistent tie judgments were
+classified as ties. Other inconsistent judgments were
+recorded separately.
+
+Win rates use all 20 held-out prompts as the denominator.
+
+### Measured Results
+
+| Outcome | Prompts | Rate |
+|---|---:|---:|
+| SFT baseline wins | 2 | 10% |
+| DPO wins | 3 | 15% |
+| Ties | 8 | 40% |
+| Ordering disagreements | 7 | 35% |
+
+The observed difference was five percentage points,
+equivalent to one additional DPO win.
+
+### Limitations
+
+- Response-order agreement was 65%.
+- Three response pairs were identical.
+- Both models reached the generation limit on 13 of 20 prompts.
+- The evaluation used one judge and a small prompt sample.
+- Each prompt represents five percentage points.
+
+These results provide insufficient evidence to establish
+a reliable improvement in response quality.
+
+The 64% validation reward accuracy reported separately
+measures positive implicit reward margins on 50 pairs.
+
+[Generation summary](results/evaluation/generation_summary.json) ·
+[Judge summary](results/evaluation/judge_summary.json) ·
+[Prompt outcomes](results/evaluation/judge_outcomes.json)
+
 ## 9. Infrastructure Cost Estimation
 
 ## 10. Recommendations and Limitations
