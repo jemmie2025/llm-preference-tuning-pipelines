@@ -10,6 +10,51 @@
 
 ## 5. Decision Matrix
 
+| Method | Required feedback | When to choose | Main limitation |
+|---|---|---|---|
+| SFT | Demonstrations | Representative examples achieve the required behaviour and quality targets | No explicit preference-ranking signal |
+| RLHF/PPO | Ranked responses and rollout prompts | Online optimisation against a validated reward model justifies the additional compute | Reward-model errors, rollout costs and training complexity |
+| DPO | Chosen and rejected response pairs | Reliable offline preferences and a suitable reference policy are available | Depends on pair quality and reference coverage |
+| ORPO | Paired preferences | Joint supervised and preference optimisation without a separate reference model is desirable | Requires balancing supervised and preference objectives |
+| KTO | Individual desirable or undesirable labels | Feedback is available without paired comparisons | Sensitive to label imbalance and feedback quality |
+
+### Training Dependencies
+
+| Method | Reference policy | Separate reward model | Online rollouts |
+|---|---|---|---|
+| SFT | No | No | No |
+| Classical RLHF/PPO | Typically | Yes | Yes |
+| Standard DPO | Yes | No | No |
+| ORPO | No | No | No |
+| Standard KTO | Yes | No | No |
+
+### When SFT Is Sufficient
+
+SFT is sufficient when demonstrations capture the desired
+behaviour and independent evaluation confirms that quality
+requirements are met. Preference tuning becomes useful when
+the model must distinguish between competing responses.
+
+### Experimental Selection
+
+DPO was selected because UltraFeedback provides paired
+preferences and the trained SFT checkpoint provides a
+reference policy. This supported offline optimisation
+without training a separate reward model or generating
+online rollouts.
+
+The experiment used QLoRA on a single NVIDIA Tesla T4.
+RLHF/PPO, ORPO and KTO were reviewed through research.
+No comparative training benchmarks were conducted for
+these three methods.
+
+### Primary Sources
+
+- [SFT and RLHF/PPO — Ouyang et al.](https://arxiv.org/abs/2203.02155)
+- [DPO — Rafailov et al.](https://arxiv.org/abs/2305.18290)
+- [ORPO — Hong et al.](https://arxiv.org/abs/2403.07691)
+- [KTO — Ethayarajh et al.](https://arxiv.org/abs/2402.01306)
+
 ## 6. Experimental Methodology
 
 ### Dataset
