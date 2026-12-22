@@ -1,0 +1,155 @@
+{
+  "estimate_type": "Scenario-based compute projection",
+  "measured_baseline": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "run_id": "dpo-20261220-144549",
+    "gpu": "Tesla T4",
+    "training_pairs": 300,
+    "training_seconds": 524.5450885730006,
+    "training_pairs_per_second": 0.5719241425291682,
+    "recorded_sequence_tokens": 215165,
+    "mean_combined_tokens": 717.216667,
+    "median_combined_tokens": 633.0,
+    "combined_token_std": 421.510992,
+    "step_timing": {
+      "observations": 36,
+      "p50_seconds": 13.423930934000055,
+      "p95_seconds": 17.985424937250173,
+      "mean_seconds": 13.956161864472177,
+      "std_seconds": 2.336027449228219
+    },
+    "dataset_sha256": "c36a9afa719458ff039bfa35bacda154364273387d16e325c49e699b0e9a4e14"
+  },
+  "target_workload": {
+    "model_parameters_billions": 7.0,
+    "preference_pairs": 10000,
+    "epochs": 1,
+    "method": "DPO",
+    "fine_tuning": "NF4 QLoRA",
+    "reference_policy": "Frozen",
+    "microbatch_pairs": 1,
+    "gradient_accumulation": 8,
+    "expected_optimizer_updates": 1250,
+    "estimated_combined_sequence_tokens": 7172167,
+    "nominal_parameter_ratio": 4.666667,
+    "workload_ratio": 33.333333
+  },
+  "published_reference": {
+    "repository": "alignment-handbook/zephyr-7b-dpo-qlora",
+    "revision": "b991e934e478e9b406d07840940e9a785a62f0ba",
+    "metrics_sha256": "16e24f2ec80979c6fb0e16786475d3b69bba0a70e6cf3160c16066218a8c3765",
+    "training_pairs": 61135,
+    "training_seconds": 6210.8046,
+    "reported_pairs_per_second": 9.843,
+    "gpu_count": 8,
+    "effective_batch_size": 64,
+    "epochs": 1,
+    "gpu_model": "Unconfirmed",
+    "source": "https://huggingface.co/alignment-handbook/zephyr-7b-dpo-qlora/blob/b991e934e478e9b406d07840940e9a785a62f0ba/all_results.json",
+    "recalculated_pairs_per_second": 9.84333,
+    "observed_aggregate_gpu_hours": 13.801788,
+    "normalized_10000_pair_gpu_hours": 2.257592,
+    "interpretation": "External multi-GPU workload reference. Single-GPU throughput remains unverified."
+  },
+  "pricing": {
+    "provider": "Lambda",
+    "source": "https://lambda.com/pricing",
+    "checked_on": "2026-12-22",
+    "currency": "USD",
+    "instance_type": "Single GPU",
+    "gpus": [
+      {
+        "name": "NVIDIA A100 PCIe",
+        "vram_gb": 40,
+        "hourly_usd": 1.99
+      },
+      {
+        "name": "NVIDIA H100 PCIe",
+        "vram_gb": 80,
+        "hourly_usd": 3.79
+      },
+      {
+        "name": "NVIDIA H100 SXM",
+        "vram_gb": 80,
+        "hourly_usd": 4.89
+      }
+    ]
+  },
+  "scenarios": {
+    "1x": {
+      "assumed_effective_speedup": 1,
+      "estimated_gpu_hours": 22.665529,
+      "estimated_pairs_per_second": 0.122555,
+      "estimated_compute_cost_usd": {
+        "NVIDIA A100 PCIe": 45.1,
+        "NVIDIA H100 PCIe": 85.9,
+        "NVIDIA H100 SXM": 110.83
+      }
+    },
+    "2x": {
+      "assumed_effective_speedup": 2,
+      "estimated_gpu_hours": 11.332764,
+      "estimated_pairs_per_second": 0.24511,
+      "estimated_compute_cost_usd": {
+        "NVIDIA A100 PCIe": 22.55,
+        "NVIDIA H100 PCIe": 42.95,
+        "NVIDIA H100 SXM": 55.42
+      }
+    },
+    "4x": {
+      "assumed_effective_speedup": 4,
+      "estimated_gpu_hours": 5.666382,
+      "estimated_pairs_per_second": 0.490221,
+      "estimated_compute_cost_usd": {
+        "NVIDIA A100 PCIe": 11.28,
+        "NVIDIA H100 PCIe": 21.48,
+        "NVIDIA H100 SXM": 27.71
+      }
+    }
+  },
+  "break_even_analysis": [
+    {
+      "baseline": "NVIDIA A100 PCIe",
+      "alternative": "NVIDIA H100 PCIe",
+      "equal_cost_throughput_ratio": 1.904523,
+      "required_throughput_increase_percent": 90.45
+    },
+    {
+      "baseline": "NVIDIA A100 PCIe",
+      "alternative": "NVIDIA H100 SXM",
+      "equal_cost_throughput_ratio": 2.457286,
+      "required_throughput_increase_percent": 145.73
+    },
+    {
+      "baseline": "NVIDIA H100 PCIe",
+      "alternative": "NVIDIA H100 SXM",
+      "equal_cost_throughput_ratio": 1.290237,
+      "required_throughput_increase_percent": 29.02
+    }
+  ],
+  "assumptions": [
+    "One DPO epoch using a single GPU.",
+    "Average sequence lengths match the measured dataset.",
+    "Compute time scales linearly with nominal model size.",
+    "Speedup multipliers are hypothetical sensitivity inputs.",
+    "The target policy and reference fit GPU memory.",
+    "The baseline includes intermediate checkpoint overhead."
+  ],
+  "limitations": [
+    "No 7B training run was executed for this project.",
+    "Target GPU throughput and memory fit are unverified.",
+    "Published hardware model was not confirmed.",
+    "Published batch size and distributed execution differ.",
+    "Quantisation and nonlinear scaling may affect runtime.",
+    "Scenario results are not statistical confidence bounds."
+  ],
+  "excluded_costs": [
+    "SFT baseline training",
+    "Model downloads and instance provisioning",
+    "Separate evaluation and judge API usage",
+    "Persistent storage and data transfer charges",
+    "Idle time and failed runs",
+    "Applicable taxes"
+  ]
+}

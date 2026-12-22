@@ -225,6 +225,37 @@ measures positive implicit reward margins on 50 pairs.
 
 ## 9. Infrastructure Cost Estimation
 
+### Estimated Training Costs
+
+Scaling the measured 1.5B DPO workload to a 7B model
+and 10,000 preference pairs produced a reference estimate
+of 22.666 GPU-hours under linear scaling assumptions.
+
+Hypothetical throughput improvements of 2× and 4× reduced
+projected duration to 11.333 and 5.666 GPU-hours,
+respectively.
+
+Across the evaluated Lambda GPU configurations, projected
+training compute costs ranged from $11.28 to $110.83.
+These values represent conditional scenarios.
+
+### Interpretation
+
+The published Zephyr-7B QLoRA benchmark yielded 2.258
+aggregate GPU-hours when normalized to 10,000 pairs.
+Differences in training configuration and unconfirmed
+hardware identity limit direct comparison.
+
+The H100 PCIe requires approximately 1.905× the A100 PCIe
+throughput to achieve equal compute cost. Hardware selection
+should account for measured throughput, memory requirements
+and completion-time constraints.
+
+No 7B training run was performed for this study.
+
+[Methodology and pricing sources](docs/cost-estimation.md) ·
+[Calculation results](results/dpo_cost_estimate.json)
+
 ## 10. Recommendations and Limitations
 
 ## 11. Conclusion

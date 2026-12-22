@@ -94,6 +94,25 @@ restrict conclusions about preference improvement.
 [Judge implementation](scripts/evaluate_preferences.py) ·
 [Evaluation results](results/evaluation/judge_summary.json)
 
+## Infrastructure Cost Estimate
+
+Estimated single-GPU DPO compute costs for a 7B model
+and 10,000 preference pairs across three throughput
+scenarios.
+
+| GPU | Projected compute cost |
+|---|---:|
+| A100 PCIe 40 GB | $11.28–$45.10 |
+| H100 PCIe 80 GB | $21.48–$85.90 |
+| H100 SXM 80 GB | $27.71–$110.83 |
+
+Evaluate the A100 PCIe first for cost-sensitive workloads,
+subject to memory feasibility. Actual 7B throughput and
+expenditure remain unmeasured.
+
+[Cost methodology](docs/cost-estimation.md) ·
+[Generated estimates](results/dpo_cost_estimate.json)
+
 ## Validation
 
 - Dataset SHA-256 checksums and prompt uniqueness.
@@ -117,6 +136,11 @@ Validate the recorded SFT and DPO evidence.
     python scripts/validate_dpo_results.py
     python scripts/validate_dpo_training.py
     python scripts/validate_preference_evaluation.py
+
+Generate and validate the infrastructure cost estimate.
+
+    python scripts/estimate_dpo_cost.py
+    python scripts/validate_cost_estimate.py
 
 All four notebooks passed static checks. Independent
 end-to-end reproduction remains pending.
@@ -143,5 +167,6 @@ Completed SFT and DPO training, checkpoint restoration,
 validation on 50 preference pairs and LLM-judge evaluation
 on 20 held-out prompts.
 
-Remaining work includes the 7B cost estimate for 10,000
-preference pairs and completion of the technical report.
+Completed 7B infrastructure cost estimation for 10,000
+preference pairs. Technical report consolidation remains
+in progress.
