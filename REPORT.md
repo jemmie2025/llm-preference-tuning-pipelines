@@ -4,9 +4,152 @@
 
 ## 2. Preference Tuning Methods
 
+### Supervised Fine-Tuning
+
+SFT trains a language model to reproduce demonstration
+responses by minimizing token-level cross-entropy.
+It establishes an instruction-following baseline but
+does not explicitly compare alternative responses.
+
+### Classical RLHF with PPO
+
+Classical RLHF typically starts with supervised
+fine-tuning, followed by reward-model training on
+ranked responses.
+
+Proximal Policy Optimisation (PPO) updates the policy
+using responses generated during training. A KL-divergence
+penalty constrains deviation from a reference policy.
+
+Key stability risks include reward exploitation,
+excessive policy divergence and unstable value estimates.
+
+### Direct Preference Optimisation
+
+DPO optimizes the relative likelihood of preferred
+and rejected responses against a frozen reference policy.
+
+Its objective minimizes the negative log-sigmoid of
+the reference-relative preference margin, scaled by beta.
+
+The experiment used beta 0.1 and the SFT checkpoint
+as the reference. Training required neither a separate
+reward model nor online response generation.
+
+### Odds Ratio Preference Optimisation
+
+ORPO combines supervised learning on preferred responses
+with an odds-ratio penalty that discourages rejected
+responses.
+
+The method removes the separate reference model.
+The preference-loss weight controls the balance between
+supervised learning and preference optimization.
+
+### Kahneman-Tversky Optimisation
+
+KTO uses individual desirable and undesirable feedback
+labels. Its prospect-theoretic objective evaluates
+reference-relative gains and losses.
+
+Class weighting and feedback quality influence training,
+particularly when desirable and undesirable examples
+are unevenly distributed.
+
+Only SFT and DPO were executed in this study.
+
 ## 3. Reward-Model Training
 
+A reward model assigns a scalar score to a prompt
+and candidate response. Classical RLHF uses these scores
+to guide subsequent policy optimization.
+
+### Pairwise Training Objective
+
+For a prompt x, preferred response y+ and rejected
+response y-, the Bradley-Terry formulation models
+preference probability as
+
+    P(y+ preferred to y-) = sigmoid(r(x,y+) - r(x,y-))
+
+Training minimizes the negative log-likelihood of the
+observed preferences. The objective encourages higher
+scores for preferred responses.
+
+### Validation and Stability
+
+Split examples by prompt before training to prevent
+overlap between training and validation data.
+
+Evaluate held-out ranking accuracy, pairwise loss and
+reward margins. Inspect performance across prompt
+categories and response lengths to identify systematic
+bias.
+
+During PPO, monitor reward trends, policy divergence,
+value loss and gradient norms. Rising predicted rewards
+alongside declining independent response quality can
+indicate reward exploitation.
+
+This study used DPO's implicit reward margins.
+No separate reward model or PPO policy was trained.
+
+[Reward-model and PPO methodology](https://arxiv.org/abs/2203.02155)
+
 ## 4. Preference Data Collection and Quality
+
+### Human Annotation and Disagreement
+
+Collect multiple candidate responses for each prompt
+and rank them using a shared rubric covering correctness,
+relevance, completeness and safety.
+
+Use independent annotations and measure agreement.
+Retain disagreement information, adjudicate ambiguous
+examples and avoid forcing uncertain comparisons into
+strict preference labels.
+
+### Synthetic Preferences
+
+Synthetic pipelines generate candidate responses and
+assign preferences using model-generated feedback,
+automated criteria or both.
+
+This approach supports larger datasets but can propagate
+generator errors and evaluator biases. Human review of
+a representative sample provides an additional quality
+control.
+
+### LLM-Assisted Preference Labelling
+
+An LLM judge can compare anonymized candidate responses
+using a consistent rubric. Reversing response order
+helps identify position-sensitive judgments.
+
+Additional controls include auditing verbosity bias,
+recording judge configuration and comparing a sample
+of judgments against human preferences.
+
+### Experimental Data Controls
+
+This experiment used existing UltraFeedback Binarized
+preferences. No new human annotations were collected.
+
+The preparation pipeline excluded non-strict preferences,
+identical training responses and sequences exceeding the
+configured token limits.
+
+Prompt identifiers and normalized prompts were checked
+for duplication. Held-out records contained prompts
+without preferred or rejected responses.
+
+The LLM judge evaluated generated responses separately
+from training-label preparation.
+
+[UltraFeedback research](https://arxiv.org/abs/2310.01377) ·
+[Dataset](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized) ·
+[LLM-judge limitations](https://arxiv.org/abs/2306.05685) ·
+[Dataset evidence](results/dataset_manifest.json)
 
 ## 5. Decision Matrix
 
