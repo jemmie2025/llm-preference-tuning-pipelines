@@ -1,4 +1,3 @@
-cat > docs/requirements.md <<'EOF'
 # Acceptance Criteria
 
 | ID | Requirement |
@@ -20,8 +19,8 @@ cat > docs/requirements.md <<'EOF'
 
 ## Scope
 
-DPO is the practical implementation. Other methods
-are research components. Full-scale 7B training
+SFT and DPO were implemented. RLHF/PPO, ORPO and KTO
+were covered through comparative research. Full-scale 7B training
 and production deployment are excluded.
 
 ## Timeline
@@ -29,4 +28,3 @@ and production deployment are excluded.
 - Enrollment: 2026-12-16
 - Submission target: 2026-12-30
 - Daily check-ins: verified technical progress.
-EOF

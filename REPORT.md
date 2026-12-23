@@ -2,12 +2,28 @@
 
 ## 1. Executive Summary
 
+This study compares SFT, classical RLHF/PPO, DPO,
+ORPO and KTO, with a practical DPO implementation
+using Qwen2.5-1.5B and 300 UltraFeedback preference pairs.
+
+DPO achieved 64% implicit reward accuracy across 50
+validation pairs. On 20 held-out prompts, blinded
+LLM judgments recorded 10% SFT wins, 15% DPO wins,
+40% ties and 35% response-order disagreements.
+
+The observed difference provides insufficient evidence
+of consistent preference improvement.
+
+Projected training compute costs for a 7B model and
+10,000 preference pairs ranged from $11.28 to $110.83
+under the evaluated throughput scenarios.
+
 ## 2. Preference Tuning Methods
 
 ### Supervised Fine-Tuning
 
 SFT trains a language model to reproduce demonstration
-responses by minimizing token-level cross-entropy.
+responses by minimising token-level cross-entropy.
 It establishes an instruction-following baseline but
 does not explicitly compare alternative responses.
 
@@ -26,10 +42,10 @@ excessive policy divergence and unstable value estimates.
 
 ### Direct Preference Optimisation
 
-DPO optimizes the relative likelihood of preferred
+DPO optimises the relative likelihood of preferred
 and rejected responses against a frozen reference policy.
 
-Its objective minimizes the negative log-sigmoid of
+Its objective minimises the negative log-sigmoid of
 the reference-relative preference margin, scaled by beta.
 
 The experiment used beta 0.1 and the SFT checkpoint
@@ -44,7 +60,7 @@ responses.
 
 The method removes the separate reference model.
 The preference-loss weight controls the balance between
-supervised learning and preference optimization.
+supervised learning and preference optimisation.
 
 ### Kahneman-Tversky Optimisation
 
@@ -62,7 +78,7 @@ Only SFT and DPO were executed in this study.
 
 A reward model assigns a scalar score to a prompt
 and candidate response. Classical RLHF uses these scores
-to guide subsequent policy optimization.
+to guide subsequent policy optimisation.
 
 ### Pairwise Training Objective
 
@@ -72,7 +88,7 @@ preference probability as
 
     P(y+ preferred to y-) = sigmoid(r(x,y+) - r(x,y-))
 
-Training minimizes the negative log-likelihood of the
+Training minimises the negative log-likelihood of the
 observed preferences. The objective encourages higher
 scores for preferred responses.
 
@@ -93,8 +109,6 @@ indicate reward exploitation.
 
 This study used DPO's implicit reward margins.
 No separate reward model or PPO policy was trained.
-
-[Reward-model and PPO methodology](https://arxiv.org/abs/2203.02155)
 
 ## 4. Preference Data Collection and Quality
 
@@ -122,7 +136,7 @@ control.
 
 ### LLM-Assisted Preference Labelling
 
-An LLM judge can compare anonymized candidate responses
+An LLM judge can compare anonymised candidate responses
 using a consistent rubric. Reversing response order
 helps identify position-sensitive judgments.
 
@@ -139,16 +153,13 @@ The preparation pipeline excluded non-strict preferences,
 identical training responses and sequences exceeding the
 configured token limits.
 
-Prompt identifiers and normalized prompts were checked
+Prompt identifiers and normalised prompts were checked
 for duplication. Held-out records contained prompts
 without preferred or rejected responses.
 
 The LLM judge evaluated generated responses separately
 from training-label preparation.
 
-[UltraFeedback research](https://arxiv.org/abs/2310.01377) ·
-[Dataset](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized) ·
-[LLM-judge limitations](https://arxiv.org/abs/2306.05685) ·
 [Dataset evidence](results/dataset_manifest.json)
 
 ## 5. Decision Matrix
@@ -191,13 +202,6 @@ RLHF/PPO, ORPO and KTO were reviewed through research.
 No comparative training benchmarks were conducted for
 these three methods.
 
-### Primary Sources
-
-- [SFT and RLHF/PPO — Ouyang et al.](https://arxiv.org/abs/2203.02155)
-- [DPO — Rafailov et al.](https://arxiv.org/abs/2305.18290)
-- [ORPO — Hong et al.](https://arxiv.org/abs/2403.07691)
-- [KTO — Ethayarajh et al.](https://arxiv.org/abs/2402.01306)
-
 ## 6. Experimental Methodology
 
 ### Dataset
@@ -229,7 +233,7 @@ computation while preserving response and EOS supervision.
 
 | Metric | Result |
 |---|---:|
-| Optimizer updates | 38 |
+| Optimiser updates | 38 |
 | Supervised tokens | 84,315 |
 | Training loss | 1.095446 |
 | Validation loss | 1.200286 |
@@ -252,7 +256,7 @@ from the same SFT checkpoint.
 | Metric | Result |
 |---|---:|
 | Preference pairs | 24 |
-| Optimizer updates | 3 |
+| Optimiser updates | 3 |
 | DPO beta | 0.1 |
 | Learning rate | 5e-6 |
 | Expected initial loss | 0.693147 |
@@ -268,7 +272,7 @@ Adapter fingerprints confirmed policy weight changes,
 an unchanged reference adapter and restoration of
 the original SFT policy.
 
-These results demonstrate successful DPO optimization
+These results demonstrate successful DPO optimisation
 on a small training subset. Preference improvement
 has not yet been measured.
 
@@ -291,7 +295,7 @@ a learning rate of 5e-6 and beta of 0.1.
 | Mean reward margin | 0.059351 | 0.049856 |
 | Strict reward accuracy | 73.67% | 64.00% |
 
-The policy completed 38 optimizer updates in 524.545 seconds
+The policy completed 38 optimiser updates in 524.545 seconds
 with peak allocated GPU memory of 6.579 GiB.
 
 All updates required gradient clipping at a maximum norm
@@ -301,7 +305,7 @@ Gradients remained finite throughout the run.
 The validation set produced 32 positive and 18 negative
 reward margins, with no ties.
 
-Training metrics were collected during optimization.
+Training metrics were collected during optimisation.
 Validation metrics were calculated using the final policy.
 These results do not establish generated response quality.
 
@@ -385,7 +389,7 @@ These values represent conditional scenarios.
 ### Interpretation
 
 The published Zephyr-7B QLoRA benchmark yielded 2.258
-aggregate GPU-hours when normalized to 10,000 pairs.
+aggregate GPU-hours when normalised to 10,000 pairs.
 Differences in training configuration and unconfirmed
 hardware identity limit direct comparison.
 
@@ -401,6 +405,52 @@ No 7B training run was performed for this study.
 
 ## 10. Recommendations and Limitations
 
+### Method Selection
+
+Retain SFT when demonstrations satisfy independently
+evaluated quality requirements. Select DPO when reliable
+paired preferences and a suitable reference checkpoint
+are available.
+
+### Training Stability
+
+All 38 DPO optimiser updates required gradient clipping.
+Monitor gradient norms, reward margins and validation
+loss when adjusting the learning rate or beta.
+
+### Evaluation Reliability
+
+The small evaluation sample, response-order sensitivity
+and generation limits restrict generalisation. Further
+evaluation should include additional independent prompts,
+human review of disagreements and sensitivity to generation
+length.
+
+### Infrastructure Selection
+
+Evaluate the A100 PCIe first for cost-sensitive workloads.
+Confirm memory requirements and sustained throughput
+before selecting hardware for a 7B training run.
+
 ## 11. Conclusion
 
+The experiment demonstrated that QLoRA-based DPO
+could be executed on a single Tesla T4 at the tested
+model size. DPO recorded one additional held-out win
+over SFT. The evaluation does not establish consistent
+superiority, and the 7B cost projections require
+hardware-specific validation.
+
 ## References
+
+1. Ouyang et al. (2022). [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155).
+2. Rafailov et al. (2023). [Direct Preference Optimization](https://arxiv.org/abs/2305.18290).
+3. Hong et al. (2024). [ORPO: Monolithic Preference Optimization without Reference Model](https://arxiv.org/abs/2403.07691).
+4. Ethayarajh et al. (2024). [KTO: Model Alignment as Prospect Theoretic Optimization](https://arxiv.org/abs/2402.01306).
+5. Dettmers et al. (2023). [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314).
+6. Cui et al. (2023). [UltraFeedback: Boosting Language Models with Scaled AI Feedback](https://arxiv.org/abs/2310.01377).
+7. Zheng et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685).
+8. Qwen Team. [Qwen2.5-1.5B model revision](https://huggingface.co/Qwen/Qwen2.5-1.5B/tree/8faed761d45a263340a0528343f099c05c9a4323).
+9. Hugging Face. [UltraFeedback Binarized dataset revision](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/tree/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85).
+10. Hugging Face. [Zephyr-7B DPO QLoRA training metrics](https://huggingface.co/alignment-handbook/zephyr-7b-dpo-qlora/blob/b991e934e478e9b406d07840940e9a785a62f0ba/all_results.json).
+11. Lambda. [GPU instance pricing](https://lambda.com/pricing), accessed 22 December 2026.

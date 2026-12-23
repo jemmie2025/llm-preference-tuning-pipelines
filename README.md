@@ -1,16 +1,21 @@
 # LLM Preference Tuning Pipelines
 
-Comparative analysis of SFT, RLHF, DPO, ORPO and KTO,
-with preference tuning, LLM-as-judge evaluation and
-infrastructure cost estimation.
+Comparative study of SFT, classical RLHF/PPO, DPO, ORPO
+and KTO, with an implemented DPO pipeline, held-out
+preference evaluation and infrastructure cost estimation.
+
+[Technical report](REPORT.md) ·
+[Decision matrix](REPORT.md#5-decision-matrix) ·
+[Cost estimation](docs/cost-estimation.md)
 
 ## Experimental Configuration
 
 | Component | Configuration |
 |---|---|
 | Base model | Qwen2.5-1.5B |
-| Preference method | DPO |
 | Fine-tuning | 4-bit NF4 QLoRA |
+| Preference method | DPO |
+| Reference policy | Frozen SFT checkpoint |
 | GPU | NVIDIA Tesla T4 |
 | Dataset | UltraFeedback Binarized |
 | Training pairs | 300 |
@@ -18,68 +23,41 @@ infrastructure cost estimation.
 | Held-out prompts | 20 |
 | LLM judge | GPT-OSS 120B via Groq |
 
-## SFT Baseline Results
+## Training Results
 
-| Metric | Result |
-|---|---:|
-| Training loss | 1.095446 |
-| Validation loss | 1.200286 |
-| Validation perplexity | 3.321065 |
-| Training duration | 237.803 s |
-| Supervised throughput | 354.559 tokens/s |
-| Peak allocated VRAM | 4.505 GiB |
-| Step duration p50 | 5.694 s |
-| Step duration p95 | 9.640 s |
+| Metric | SFT | DPO |
+|---|---:|---:|
+| Epochs | 1 | 1 |
+| Optimiser updates | 38 | 38 |
+| Training loss | 1.095446 | 0.665503 |
+| Validation loss | 1.200286 | 0.672236 |
+| Training duration | 237.803 s | 524.545 s |
+| Peak allocated VRAM | 4.505 GiB | 6.579 GiB |
+| Step duration p50 | 5.694 s | 13.424 s |
+| Step duration p95 | 9.640 s | 17.985 s |
 
-Timing percentiles cover 36 full accumulation steps,
-excluding the initial step and final partial step.
-Run-to-run variability remains unmeasured.
+SFT and DPO use different loss objectives. Their loss
+values are not directly comparable.
 
-## DPO Smoke Test
+Timing percentiles cover 36 full optimiser steps per run,
+excluding the first step and final partial step.
+Run-to-run variability was not measured.
 
-Executed three optimizer updates on 24 UltraFeedback
-preference pairs using the SFT checkpoint.
+DPO recorded positive implicit reward margins on
+32 of 50 validation pairs (64%). All 38 DPO updates
+required gradient clipping.
 
-- Initial DPO loss matched ln(2) within tolerance.
-- Gradients remained finite across all updates.
-- The reference adapter remained unchanged.
-- The original policy adapter was restored.
-- Peak allocated VRAM was 6.487 GiB.
-
-## Full DPO Training
-
-Trained Qwen2.5-1.5B using 300 UltraFeedback preference
-pairs, NF4 QLoRA and a frozen SFT reference.
-
-| Metric | Result |
-|---|---:|
-| Optimizer updates | 38 |
-| Mean training loss | 0.665503 |
-| Mean validation loss | 0.672236 |
-| Validation reward accuracy | 64% (32/50) |
-| Training duration | 524.545 s |
-| Peak allocated VRAM | 6.579 GiB |
-| Step duration p50 | 13.424 s |
-| Step duration p95 | 17.985 s |
-| Step duration standard deviation | 2.336 s |
-
-Timing statistics cover 36 full optimizer steps,
-excluding the first and final partial steps.
-
-Validation reward accuracy measures positive implicit
-reward margins. Held-out LLM-judge evaluation is separate.
-
-[Training notebook](notebooks/dpo-training.ipynb) ·
-[Training results](results/dpo_training/dpo_training_summary.json) ·
-[Validation results](results/dpo_training/dpo_validation_summary.json)
+[SFT results](results/sft_training_summary.json) ·
+[DPO results](results/dpo_training/dpo_training_summary.json) ·
+[DPO validation](results/dpo_training/dpo_validation_summary.json)
 
 ## Held-Out Preference Evaluation
 
-Compared SFT and DPO responses on 20 held-out prompts
-using GPT-OSS 120B via Groq. Each response pair was
-judged in both orders with model identities concealed.
+Generated 40 responses across 20 held-out prompts using
+identical decoding settings. A blinded LLM judge evaluated
+each pair in both response orders.
 
-| Outcome | Count | Rate |
+| Outcome | Prompts | Rate |
 |---|---:|---:|
 | SFT wins | 2 | 10% |
 | DPO wins | 3 | 15% |
@@ -87,42 +65,62 @@ judged in both orders with model identities concealed.
 | Ordering disagreements | 7 | 35% |
 
 DPO recorded one additional win. The small sample,
-ordering disagreements and 256-token generation limit
-restrict conclusions about preference improvement.
+response-order sensitivity and 256-token limit reached
+by 13 responses per model restrict conclusions about
+preference improvement.
 
-[Generation notebook](notebooks/dpo-held-out-evaluation.ipynb) ·
-[Judge implementation](scripts/evaluate_preferences.py) ·
-[Evaluation results](results/evaluation/judge_summary.json)
+[Generation results](results/evaluation/generation_summary.json) ·
+[Judge results](results/evaluation/judge_summary.json) ·
+[Scoring implementation](scripts/evaluate_preferences.py)
+
+## Method Selection
+
+DPO was selected because paired preferences and a
+supervised reference checkpoint were available.
+
+Retain SFT when independent evaluation confirms that
+demonstrations achieve the required behaviour. Consider
+DPO when reliable paired feedback is available and
+further preference optimisation is justified.
+
+RLHF/PPO, ORPO and KTO were evaluated through technical
+research. Only SFT and DPO were trained.
 
 ## Infrastructure Cost Estimate
 
-Estimated single-GPU DPO compute costs for a 7B model
-and 10,000 preference pairs across three throughput
-scenarios.
+Projected single-GPU compute costs for one DPO epoch
+on a 7B model with 10,000 preference pairs.
 
-| GPU | Projected compute cost |
+| GPU | Estimated compute cost |
 |---|---:|
 | A100 PCIe 40 GB | $11.28–$45.10 |
 | H100 PCIe 80 GB | $21.48–$85.90 |
 | H100 SXM 80 GB | $27.71–$110.83 |
 
-Evaluate the A100 PCIe first for cost-sensitive workloads,
-subject to memory feasibility. Actual 7B throughput and
-expenditure remain unmeasured.
+These ranges reflect three hypothetical throughput
+scenarios. Actual 7B throughput, memory feasibility
+and expenditure remain unmeasured.
 
-[Cost methodology](docs/cost-estimation.md) ·
+Evaluate the A100 PCIe first for cost-sensitive workloads,
+subject to memory requirements.
+
+[Pricing and assumptions](docs/cost-estimation.md) ·
 [Generated estimates](results/dpo_cost_estimate.json)
 
 ## Validation
 
-- Dataset SHA-256 checksums and prompt uniqueness.
-- Tokenisation, loss masking and padding exclusion.
-- File size and checksum verification for six checkpoint artifacts.
-- Exact next-token logit restoration across five validation probes.
+- Verified dataset checksums and prompt separation.
+- Checked tokenisation, loss masking and padding exclusion.
+- Verified checkpoint files and adapter fingerprints.
+- Reproduced DPO reference logits exactly across five probes.
+- Recalculated training metrics and held-out judge outcomes.
+- Verified nine cost projections and three break-even ratios.
 
 ## Reproduction
 
-Prepare and validate the dataset using Python 3.10.
+### Dataset preparation
+
+Use Python 3.10 with network access for dataset retrieval.
 
     python3 -m venv .venv
     source .venv/bin/activate
@@ -130,43 +128,42 @@ Prepare and validate the dataset using Python 3.10.
     python scripts/prepare_dataset.py
     python scripts/validate_dataset.py
 
-Validate the recorded SFT and DPO evidence.
+### Offline evidence validation
+
+After preparing the dataset, validate the recorded results.
 
     python scripts/validate_sft_results.py
     python scripts/validate_dpo_results.py
     python scripts/validate_dpo_training.py
     python scripts/validate_preference_evaluation.py
 
-Generate and validate the infrastructure cost estimate.
+### Cost estimation
 
     python scripts/estimate_dpo_cost.py
     python scripts/validate_cost_estimate.py
 
-All four notebooks passed static checks. Independent
-end-to-end reproduction remains pending.
+### GPU experiments
 
-## Documentation and Evidence
+| Stage | Notebook |
+|---|---|
+| Supervised fine-tuning | [SFT baseline](notebooks/sft-baseline.ipynb) |
+| DPO feasibility | [Smoke test](notebooks/dpo-smoke-test.ipynb) |
+| Preference training | [DPO training](notebooks/dpo-training.ipynb) |
+| Response generation | [Held-out evaluation](notebooks/dpo-held-out-evaluation.ipynb) |
+
+GPU execution requires the relevant training dependencies,
+prepared inputs and checkpoint artifacts. Live judging
+requires a Groq API key supplied through the environment.
+
+The consolidated notebooks passed static checks.
+Independent end-to-end notebook reproduction has not
+been performed.
+
+## Documentation
 
 - [Technical report](REPORT.md)
-- [Requirements](docs/requirements.md)
+- [Acceptance criteria](docs/requirements.md)
 - [Implementation plan](docs/implementation-plan.md)
 - [Technical research](docs/technical-research.md)
-- [SFT notebook](notebooks/sft-baseline.ipynb)
 - [Training dependencies](requirements-training.txt)
-- [Training summary](results/sft_training_summary.json)
-- [Validation results](results/sft_validation.json)
-- [Checkpoint restoration](results/sft_checkpoint_restoration.json)
-
-- [DPO smoke test notebook](notebooks/dpo-smoke-test.ipynb)
-- [DPO smoke test results](results/dpo_smoke_test.json)
-- [DPO evidence validator](scripts/validate_dpo_results.py)
-
-## Status
-
-Completed SFT and DPO training, checkpoint restoration,
-validation on 50 preference pairs and LLM-judge evaluation
-on 20 held-out prompts.
-
-Completed 7B infrastructure cost estimation for 10,000
-preference pairs. Technical report consolidation remains
-in progress.
+- [Cost estimation methodology](docs/cost-estimation.md)

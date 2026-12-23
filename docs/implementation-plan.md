@@ -1,4 +1,3 @@
-cat > docs/implementation-plan.md <<'EOF'
 # Implementation Plan
 
 ## 1. Data Preparation
@@ -22,7 +21,7 @@ cat > docs/implementation-plan.md <<'EOF'
 
 Record training loss, validation loss, reward accuracy,
 reward margin, gradient norm, runtime, throughput
-and GPU memory utilisation.
+and peak allocated GPU memory.
 
 ## 4. Evaluation
 
@@ -31,18 +30,15 @@ Generate baseline and tuned responses on the same
 
 Conduct blind pairwise evaluation with an independent
 LLM judge. Assess positional bias and report wins,
-losses, ties and evaluation failures.
+losses, ties and response-order disagreements.
 
 ## 5. Cost Estimation
 
 Model 7B training costs for 10,000 preference pairs
-across RTX 4090, L40S, A100 and H100 GPUs, using
+across A100 PCIe, H100 PCIe and H100 SXM GPUs, using
 documented throughput and pricing assumptions.
 
 ## 6. Reproducibility
 
 Record dependency versions, model and dataset revisions,
 configurations, random seeds and experimental evidence.
-
-GPU availability and judge access remain unverified.
-EOF
