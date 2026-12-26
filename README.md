@@ -49,6 +49,13 @@ clipping.
 [DPO results](results/dpo_training/dpo_training_summary.json) ·
 [DPO validation](results/dpo_training/dpo_validation_summary.json)
 
+### DPO Training Evidence
+
+Verified training coverage, gradient clipping across all 38
+optimiser updates and 64% reward accuracy on 50 validation pairs.
+
+![DPO training evidence validation](evidence/dpo-training-validation.png)
+
 ## Held-Out Preference Evaluation
 
 Generated 40 responses across 20 held-out prompts using
@@ -71,18 +78,33 @@ about preference improvement.
 [Judge results](results/evaluation/judge_summary.json) ·
 [Scoring implementation](scripts/evaluate_preferences.py)
 
+### Held-Out Evaluation Evidence
+
+Verified 40 blinded judgments across 20 prompts, including
+win rates, ties and response-order disagreements.
+
+![Held-out preference evaluation](evidence/held-out-evaluation.png)
+
 ## Method Selection
 
-DPO was selected because paired preferences and a supervised
-reference checkpoint were available.
+| Method | When to choose | Main limitation |
+|---|---|---|
+| SFT | Demonstrations achieve the required quality | No explicit preference ranking |
+| RLHF/PPO | Online optimisation against a validated reward model is justified | Rollout costs and training complexity |
+| DPO | Reliable preference pairs and a reference policy are available | Depends on preference quality |
+| ORPO | Joint supervised and preference optimisation without a separate reference model is desirable | Requires balancing both objectives |
+| KTO | Individual desirable or undesirable labels are available | Sensitive to feedback imbalance |
 
-Retain SFT when independent evaluation confirms that
-demonstrations achieve the required behaviour. Consider DPO
-when reliable paired feedback is available and further
-preference optimisation is justified.
+DPO was selected because UltraFeedback supplied paired
+preferences and the SFT checkpoint provided a frozen
+reference policy.
 
-RLHF/PPO, ORPO and KTO were evaluated through technical
-research. Only SFT and DPO were trained.
+Only SFT and DPO were trained. RLHF/PPO, ORPO and KTO
+were covered through comparative research.
+
+[Reward-model training](REPORT.md#3-reward-model-training) ·
+[Preference data quality](REPORT.md#4-preference-data-collection-and-quality) ·
+[Detailed decision matrix](REPORT.md#5-decision-matrix)
 
 ## Infrastructure Cost Estimate
 
@@ -105,6 +127,13 @@ subject to memory requirements.
 [Pricing and assumptions](docs/cost-estimation.md) ·
 [Generated estimates](results/dpo_cost_estimate.json)
 
+### Infrastructure Cost Evidence
+
+Validated nine compute cost projections and three break-even
+calculations for a 7B model using 10,000 preference pairs.
+
+![7B infrastructure cost estimation](evidence/infrastructure-cost-estimation.png)
+
 ## Validation
 
 - Verified dataset SHA-256 checksums and prompt separation.
@@ -116,200 +145,16 @@ subject to memory requirements.
 
 ## Reproduction
 
-### 1. Environment and Dataset Preparation
-
-Run from the repository root using Python 3.10 and Bash.
-Network access is required for dataset retrieval.
-
-```bash
-python3.10 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-data.txt
-python scripts/prepare_dataset.py
-```
-
-The preparation pipeline produces 300 training pairs,
-50 validation pairs and 20 held-out prompts.
-
-### 2. Offline Evidence Validation
-
-After dataset preparation, run all six validation scripts.
-
-```bash
-python scripts/validate_dataset.py &&
-python scripts/validate_sft_results.py &&
-python scripts/validate_dpo_results.py &&
-python scripts/validate_dpo_training.py &&
-python scripts/validate_preference_evaluation.py &&
-python scripts/validate_cost_estimate.py
-```
-
-These checks verify prepared data, recorded training metrics,
-adapter fingerprint relationships, judgment coverage,
-win-rate calculations and cost projections.
-
-Offline validation requires neither GPU inference nor
-live API requests.
-
-### 3. Cost Estimation
-
-Regenerate and validate the infrastructure cost projections.
-
-```bash
-python scripts/estimate_dpo_cost.py &&
-python scripts/validate_cost_estimate.py
-```
-
-The estimator uses the measured training baseline,
-documented scaling assumptions and recorded GPU pricing.
-
-### 4. GPU Experiments
-
-| Stage | Notebook |
-|---|---|
-| Supervised fine-tuning | [SFT baseline](notebooks/sft-baseline.ipynb) |
-| DPO feasibility | [Smoke test](notebooks/dpo-smoke-test.ipynb) |
-| Preference training | [DPO training](notebooks/dpo-training.ipynb) |
-| Response generation | [Held-out evaluation](notebooks/dpo-held-out-evaluation.ipynb) |
-
-The original experiments used an NVIDIA Tesla T4.
-
-[SFT dependencies](requirements-training.txt) ·
-[DPO execution environment](results/dpo_training/dpo_environment.json)
-
-Model checkpoints and ZIP archives are excluded from
-version control.
-
-#### Dataset Archive Preparation
-
-Create the dataset archive from the repository root
-after preparing and validating the dataset.
-
-```bash
-python3 - <<'PY'
-from zipfile import ZipFile, ZIP_DEFLATED
-
-with ZipFile("dpo-dataset.zip", "x", ZIP_DEFLATED) as archive:
-    for split in ("train", "validation", "held_out"):
-        archive.write(f"data/prepared/{split}.jsonl")
-
-    archive.write("results/dataset_manifest.json")
-
-print("Dataset archive created.")
-PY
-```
-
-#### SFT and DPO Training
-
-1. Upload `dpo-dataset.zip` to `/content/` in the SFT runtime.
-2. Execute the SFT notebook sequentially.
-3. Preserve the following checkpoint directory and manifests
-   under a common parent directory.
-
-```text
-checkpoints/sft-baseline/
-results/sft_checkpoint_manifest.json
-results/dataset_manifest.json
-```
-
-4. Attach the preserved directory and one copy of each
-   prepared JSONL split to the DPO training runtime.
-5. Update both `baseline` path assignments in the DPO
-   notebook to match the attached checkpoint directory.
-6. Execute the DPO training notebook sequentially.
-
-The optional smoke-test notebook checks the original SFT
-archive checksum and performs three optimiser updates
-before restoring the initial policy.
-
-#### Checkpoint Restoration and Response Generation
-
-Replaying the original evaluation requires the following
-experiment archives.
-
-```text
-day3-sft-baseline.zip
-day5-dpo-training.zip
-day5-dpo-validation.zip
-```
-
-Place the archives in a common directory and run:
-
-```bash
-python scripts/prepare_evaluation.py /path/to/archives
-```
-
-The preparation script verifies six SFT checkpoint files
-against the recorded manifest and checks the original DPO
-archive hashes.
-
-New training runs may produce different artifact hashes.
-
-Attach the generated `evaluation-inputs.zip` to the
-evaluation runtime and update the notebook's `root` path
-to the extracted directory containing `eval_inputs.json`.
-
-Execute the held-out evaluation notebook to restore the
-checkpoints, compare reference logits and generate responses.
-
-### 5. Optional Live LLM-Judge Evaluation
-
-The judge uses `openai/gpt-oss-120b` through Groq.
-Each response pair is evaluated in both presentation orders.
-
-The evaluation script resumes existing judgments.
-To request fresh judgments without overwriting the
-published results, use an isolated working directory.
-
-Run from the repository root with the virtual environment
-activated and the dataset prepared.
-
-```bash
-(
-    set -e
-
-    repo="$PWD"
-    run=$(mktemp -d)
-
-    echo "Evaluation directory: $run"
-
-    mkdir -p "$run/results/evaluation"
-
-    cp results/evaluation/held_out_responses.jsonl \
-       results/evaluation/generation_summary.json \
-       "$run/results/evaluation/"
-
-    ln -s "$repo/data" "$run/data"
-
-    cd "$run"
-
-    read -rsp "Groq API key: " GROQ_API_KEY
-    echo
-    export GROQ_API_KEY
-
-    python -u "$repo/scripts/evaluate_preferences.py"
-)
-```
-
-Live evaluation sends prompts and responses to Groq.
-API access and sufficient rate-limit capacity are required.
-Fresh judgments may differ from the recorded outcomes.
-
-### Reproducibility Limitations
+See the [reproduction guide](docs/reproduction.md) for
+environment setup, dataset preparation, GPU training,
+checkpoint restoration and LLM-judge evaluation.
 
 The consolidated notebooks passed static checks.
-Independent end-to-end notebook reproduction has not
-been performed.
-
-Checkpoint restoration was verified against recorded
-inference outputs. Training variability across independent
-runs and actual 7B hardware performance remain unmeasured.
+Independent end-to-end reproduction remains unverified.
 
 ## Documentation
 
 - [Technical report](REPORT.md)
 - [Acceptance criteria](docs/requirements.md)
-- [Implementation plan](docs/implementation-plan.md)
 - [Technical research](docs/technical-research.md)
-- [Training dependencies](requirements-training.txt)
-- [Cost estimation methodology](docs/cost-estimation.md)
+- [Cost methodology](docs/cost-estimation.md)
